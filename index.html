@@ -268,8 +268,8 @@ $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#form').onsubmit=e=>{
  e.preventDefault();const d=new FormData(e.target);
  const body=[...d].map(([k,v])=>`${k}: ${v||'-'}`).join('\n');
- $('#status').textContent='Your email draft should now open. Please review it and press send there.'+(goldineverydetail@gmail.com?'':' NIA’s email address is not set yet, so add the recipient.');
- location.href=`mailto:${goldineverydetail@gmail.com}?subject=${encodeURIComponent(d.get('Subject'))}&body=${encodeURIComponent(body)}`;
+ $('#status').textContent='Your email draft should now open. Please review it and press send there.'+(NIA.email?'':' NIA’s email address is not set yet, so add the recipient.');
+ location.href=`mailto:${NIA.email}?subject=${encodeURIComponent(d.get('Subject'))}&body=${encodeURIComponent(body)}`;
 };
 
 /* ===== Cookie consent ===== */
